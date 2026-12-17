@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "comet-embed"
+version = "1.0.0"
+description = "Commute-Order Mapping of Expected Topology for faithful data visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Nik Tavakolian" }]
+keywords = [
+    "dimensionality reduction",
+    "data visualization",
+    "manifold learning",
+    "spectral embedding",
+    "commute time",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numba>=0.57",
+    "numpy>=1.23",
+    "pynndescent>=0.5.10",
+    "scikit-learn>=1.2",
+    "scipy>=1.9",
+]
+
+[project.optional-dependencies]
+dev = ["mypy", "pytest>=7", "ruff"]
+examples = ["matplotlib"]
+
+[project.urls]
+Homepage = "https://github.com/Nik-Tavakolian/COMET"
+Paper = "https://openreview.net/forum?id=8V4ajsbf8X"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/comet"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific rules
+]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.mypy]
+files = ["src", "tests"]
+mypy_path = ["src", "tests"]
+explicit_package_bases = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["scipy", "scipy.*", "sklearn", "sklearn.*", "numba", "numba.*", "pynndescent"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["comet.*"]
+disallow_untyped_defs = true
